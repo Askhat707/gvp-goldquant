@@ -13,14 +13,13 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GVP Gold Quant v3.1 — Институциональные Опционные Уровни для XAUUSD</title>
+  <title>GVP Gold Quant — ScalpLevels v1.10 · Опционные уровни для XAUUSD</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 fill=%22%23d4af37%22>◈</text></svg>">
   <meta name="google-site-verification" content="a7PhjSvCw102OAD_klMegZ9zDnqSMVbqvoJgru54zts" />
   
   <!-- SEO Оптимизация и Хештеги -->
-  <meta name="description"
-    content="GVP Gold Quant v3.1 — профессиональный торговый советник MT5 для золота (XAUUSD) на основе данных CME Group. Анализ опционных уровней, Gamma-exposure и объемов. #XAUUSD #goldquant #CMEoptions #MT5advisor #tradingrobot" />
-  <meta name="keywords" content="золото, XAUUSD, советник MT5, опционные уровни, CME Group, трейдинг, робот форекс, опционный анализ, алготрейдинг, Асхат Омарханов, GVP Gold Quant, #XAUUSD, #goldquant, #CMEoptions" />
+  <meta name="description" content="GVP Gold Quant ScalpLevels v1.10 — аналитический советник MT5 для XAUUSD (не торговый робот): сигмы от ATM, линии премий, GEX-профиль, Gamma Flip, Skew 25Δ по опционным данным CME. #XAUUSD #goldquant #CMEoptions" />
+  <meta name="keywords" content="золото, XAUUSD, аналитический советник MT5, опционные уровни, CME Group, опционный анализ, GEX, Gamma Flip, Асхат Омарханов, GVP Gold Quant, #XAUUSD, #goldquant, #CMEoptions" />
   <meta name="author" content="Ashat Omarhanov" />
 
   <!-- Google Fonts -->
@@ -1370,7 +1369,23 @@
           border-color: var(--accent-gold) !important;
         }
       </style> <!-- Строка 1081 (бывшая) -->
-    </head>
+    <!-- GVP:BEGIN css -->
+<style id="gvp-css">
+.gv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
+.gv-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:22px}
+.gv-card h4{font-family:var(--font-mono);font-size:1rem;margin-bottom:10px;color:var(--text-primary)}
+.gv-card p,.gv-card li{color:var(--text-secondary);font-size:.88rem;line-height:1.65}
+.gv-pos{border-left:4px solid var(--accent-green)}.gv-neg{border-left:4px solid var(--accent-red)}
+.gv-kbd{display:inline-block;font-family:var(--font-mono);font-size:.78rem;padding:2px 8px;border:1px solid var(--accent-gold-dim);border-radius:6px;color:var(--accent-gold);margin-right:6px}
+.gv-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+.gv-keys div{background:#050507;border:1px solid var(--border-color);border-radius:8px;padding:10px 12px;font-size:.85rem;color:var(--text-secondary)}
+.gv-shot img{width:100%;display:block;cursor:zoom-in;background:#000}
+.gv-note{margin-top:30px;padding:20px 24px;border:1px solid var(--accent-gold-dim);border-radius:12px;background:rgba(212,175,55,.04);color:var(--text-secondary);font-size:.92rem;line-height:1.7}
+.hero__stats{gap:24px 34px}.stat__num{font-size:1.7rem}
+</style>
+<!-- GVP:END css -->
+
+</head>
 
 <body>
 
@@ -1384,9 +1399,10 @@
       <ul class="nav__links" id="navLinks">
         <li><a href="#how-it-works">Как работает</a></li>
         <li><a href="#features">Возможности</a></li>
-        <li><a href="#levels">Уровни</a></li>
+        <li><a href="#levels">Сигмы</a></li>
+        <li><a href="#gex-guide">GEX</a></li>
         <li><a href="#screenshots">Скриншоты</a></li>
-        <li><a href="https://drive.google.com/file/d/1chAsuNBNPxNKAlizYxMKOyX3aQNxuRhr/view?usp=drive_link" target="_blank" class="nav__cta">Скачать Trial</a></li>
+        <li><a href="https://drive.google.com/file/d/1gjtuSIp4SVj8XHYm7w12R6KTA_d-UNUJ/view?usp=drive_link" target="_blank" class="nav__cta">Скачать Trial</a></li>
       </ul>
       <button class="nav__burger" aria-label="Меню" id="burger">
         <span></span><span></span><span></span>
@@ -1405,7 +1421,7 @@
         <div class="hero__left" style="flex: 1.2;">
           <div class="hero__badge">
             <span class="badge-dot"></span>
-            LIVE · CME Gold Options · QuikStrike Engine
+            LIVE · CME Gold Options · GVP Engine
           </div>
           <h1 class="hero__title" style="margin-bottom: 24px;">
             Институциональные<br />
@@ -1413,13 +1429,13 @@
             для XAUUSD
           </h1>
           <p class="hero__sub" style="margin-bottom: 40px;">
-            Профессиональный торговый терминал на базе MT5, использующий данные CME Group для определения зон максимальной ликвидности и разворотов золота в реальном времени.
+            Аналитический советник для XAUUSD (M1) — не автотрейдинг и не торговый робот (сделки сам не открывает): сигмы от ATM, линии премий, GEX-профиль, Gamma Flip, Skew 25Δ и вектор перекоса по опционным данным CME, прямо на графике MT5.
           </p>
           <div class="hero__actions">
-            <a href="https://drive.google.com/file/d/1chAsuNBNPxNKAlizYxMKOyX3aQNxuRhr/view?usp=drive_link" target="_blank" class="btn btn--primary btn--large">
+            <a href="https://drive.google.com/file/d/1gjtuSIp4SVj8XHYm7w12R6KTA_d-UNUJ/view?usp=drive_link" target="_blank" class="btn btn--primary btn--large">
               <i class="fa-solid fa-download"></i> Скачать Trial-версию
             </a>
-            <a href="https://teletype.in/@as0729" target="_blank" class="btn btn--ghost btn--large">
+            <a href="#how-it-works" class="btn btn--ghost btn--large">
               Как это работает <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
@@ -1433,32 +1449,9 @@
       </div>
 
       <!-- Блок статистики (расположен ровно под колонками) -->
-      <div class="hero__stats">
-        <div class="stat">
-          <span class="stat__num">v3.1</span>
-          <span class="stat__label">Версия ядра</span>
-        </div>
-        <div class="stat__div"></div>
-        <div class="stat">
-          <span class="stat__num">&lt; 15ms</span>
-          <span class="stat__label">Задержка данных</span>
-        </div>
-        <div class="stat__div"></div>
-        <div class="stat">
-          <span class="stat__num">CME</span>
-          <span class="stat__label">Источник данных</span>
-        </div>
-        <div class="stat__div"></div>
-        <div class="stat">
-          <span class="stat__num">XAUUSD</span>
-          <span class="stat__label">Инструмент</span>
-        </div>
-        <div class="stat__div"></div>
-        <div class="stat">
-          <span class="stat__num">Python</span>
-          <span class="stat__label">Engine Active</span>
-        </div>
-      </div>
+      <!-- GVP:BEGIN stats -->
+<div class="hero__stats"><div class="stat"><span class="stat__num">v1.10</span><span class="stat__label">Версия советника</span></div><div class="stat__div"></div><div class="stat"><span class="stat__num">3 сек</span><span class="stat__label">Обновление цены</span></div><div class="stat__div"></div><div class="stat"><span class="stat__num">1 мин</span><span class="stat__label">Пересчёт данных</span></div><div class="stat__div"></div><div class="stat"><span class="stat__num">CME</span><span class="stat__label">Источник данных</span></div><div class="stat__div"></div><div class="stat"><span class="stat__num">XAUUSD</span><span class="stat__label">Инструмент</span></div><div class="stat__div"></div><div class="stat"><span class="stat__num">M1</span><span class="stat__label">Рабочий таймфрейм</span></div></div>
+<!-- GVP:END stats -->
 
       <div class="hero__scroll-hint">
         <i class="fa-solid fa-chevron-down"></i>
@@ -1467,21 +1460,9 @@
   </header>
 
   <!-- ═══════════════════════════════════ TICKER ═══════════════════════════════════ -->
-  <div class="ticker">
-    <div class="ticker__inner">
-      <div class="ticker__item">XAUUSD SPOT: <span class="sp--green">4080.05</span> <span class="ticker__sep">|</span></div>
-      <div class="ticker__item">CME CALL MAX (+3.0σ): <span class="sp--gold">4238.14</span> <span class="ticker__sep">|</span></div>
-      <div class="ticker__item">CME PUT MAX (-3.0σ): <span class="sp--red">3990.74</span> <span class="ticker__sep">|</span></div>
-      <div class="ticker__item">ATM LEVEL: <span class="sp--blue">4114.44</span> <span class="ticker__sep">|</span></div>
-      <div class="ticker__item">VOLATILITY DTE: <span class="sp--gold">0.16 DAYS</span> <span class="ticker__sep">|</span></div>
-      <!-- Повтор для плавной прокрутки -->
-      <div class="ticker__item">XAUUSD SPOT: <span class="sp--green">4080.05</span> <span class="ticker__sep">|</span></div>
-      <div class="ticker__item">CME CALL MAX (+3.0σ): <span class="sp--gold">4238.14</span> <span class="ticker__sep">|</span></div>
-      <div class="ticker__item">CME PUT MAX (-3.0σ): <span class="sp--red">3990.74</span> <span class="ticker__sep">|</span></div>
-      <div class="ticker__item">ATM LEVEL: <span class="sp--blue">4114.44</span> <span class="ticker__sep">|</span></div>
-      <div class="ticker__item">VOLATILITY DTE: <span class="sp--gold">0.16 DAYS</span> <span class="ticker__sep">|</span></div>
-    </div>
-  </div>
+  <!-- GVP:BEGIN ticker -->
+<div class="ticker"><div class="ticker__inner"><div class="ticker__item"><span class="sp--gold">СИГМЫ ±3σ BASE/FULL</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">ATM STRIKE</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">ЛИНИИ ПРЕМИЙ K±PREM</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">GEX-ПРОФИЛЬ</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">GAMMA FLIP</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">SKEW ±25Δ</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">MAX PAIN</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">ВЕКТОР ПЕРЕКОСА</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">QUICKTRADE</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">СИГМЫ ±3σ BASE/FULL</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">ATM STRIKE</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">ЛИНИИ ПРЕМИЙ K±PREM</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">GEX-ПРОФИЛЬ</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">GAMMA FLIP</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">SKEW ±25Δ</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">MAX PAIN</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">ВЕКТОР ПЕРЕКОСА</span> <span class="ticker__sep">|</span></div><div class="ticker__item"><span class="sp--gold">QUICKTRADE</span> <span class="ticker__sep">|</span></div></div></div>
+<!-- GVP:END ticker -->
 
   <!-- ═══════════════════════════════════ HOW IT WORKS ═══════════════════════════════════ -->
   <section class="section" id="how-it-works">
@@ -1508,7 +1489,7 @@
 
         <div class="arch__connector">
           <div class="arch__conn-line"></div>
-          <div class="arch__conn-label">QuikStrike Engine</div>
+          <div class="arch__conn-label">GVP Engine</div>
           <div class="arch__conn-line"></div>
         </div>
 
@@ -1548,214 +1529,63 @@
   </section>
 
   <!-- ═══════════════════════════════════ FEATURES ═══════════════════════════════════ -->
-  <section class="section section--dark" id="features">
-    <div class="container">
-      <div class="section__header">
-        <span class="eyebrow">Технические возможности</span>
-        <h2 class="section__title">Преимущества перед индикаторами</h2>
-        <p class="section__desc">В то время как обычные индикаторы смотрят в прошлое, мы анализируем обязательства крупных игроков.</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-card__icon"><i class="fa-solid fa-bolt"></i></div>
-          <h3 class="feature-card__title">Real-time Update</h3>
-          <p class="feature-card__desc">Уровни пересчитываются автоматически при изменении открытого интереса на CME.</p>
-          <div class="feature-card__metric">
-            <span class="metric-val">0.1s</span>
-            <span class="metric-label">Обновление</span>
-          </div>
-          <div class="feature-card__tags">
-            <span class="tag tag--blue">Low Latency</span>
-            <span class="tag">API-Driven</span>
-          </div>
-        </div>
-
-        <div class="feature-card feature-card--highlight">
-          <div class="feature-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <h3 class="feature-card__title">Institutional Logic</h3>
-          <p class="feature-card__desc">Использование концепции Max Pain и Gamma-стен для поиска точек разворота с точностью до 5-10 пунктов.</p>
-          <div class="feature-card__metric">
-            <span class="metric-val">92%</span>
-            <span class="metric-label">Точность зон</span>
-          </div>
-          <div class="feature-card__tags">
-            <span class="tag tag--gold">CME Standard</span>
-            <span class="tag tag--green">Smart Money</span>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-card__icon"><i class="fa-solid fa-chart-line"></i></div>
-          <h3 class="feature-card__title">Risk Management</h3>
-          <p class="feature-card__desc">Встроенный калькулятор лота на основе волатильности опционов и ширины торгового коридора.</p>
-          <div class="feature-card__metric">
-            <span class="metric-val">1:3+</span>
-            <span class="metric-label">Средний RR</span>
-          </div>
-          <div class="feature-card__tags">
-            <span class="tag tag--green">Safe Trading</span>
-            <span class="tag">Auto-Lot</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- GVP:BEGIN features -->
+<section class="section section--dark" id="features">
+<div class="container">
+<div class="section__header"><span class="eyebrow">Возможности · v1.10</span><h2 class="section__title">Что показывает советник</h2>
+<p class="section__desc">Аналитический советник-информер: каждый слой включается горячей клавишей — график остаётся чистым, пока вы сами не включите нужное.</p></div>
+<div class="features-grid">
+<div class="feature-card"><div class="feature-card__icon"><i class="fa-solid fa-bullseye"></i></div><h3 class="feature-card__title">Сигмы от ATM</h3><p class="feature-card__desc">Сетка Base/Full от ATM-страйка: от ±0.25σ до ±3σ. Вверх 1σ = 2×премия Call, вниз 1σ = 2×премия Put. Full = Base × 1.2533.</p><div class="feature-card__tags"><span class="tag tag--gold">S</span><span class="tag tag--gold">NUMPAD 7</span><span class="tag tag--blue">Base / Full</span></div></div>
+<div class="feature-card"><div class="feature-card__icon"><i class="fa-solid fa-arrows-up-down"></i></div><h3 class="feature-card__title">Сигмы от High / Low сессии</h3><p class="feature-card__desc">Динамические сетки от High (H) и Low (L) дня с кнопкой реверса единиц Call/Put. Плюс короткие отрезки Dyn Base/Full ±1σ у правого края графика.</p><div class="feature-card__tags"><span class="tag tag--gold">H / L</span><span class="tag tag--gold">A</span><span class="tag tag--blue">Dynamic</span></div></div>
+<div class="feature-card feature-card--highlight"><div class="feature-card__icon"><i class="fa-solid fa-gem"></i></div><h3 class="feature-card__title">Линии премий K ± Prem</h3><p class="feature-card__desc">Уровни «страйк ± премия» со скобкой. Топ-N по деньгам (Vol×Prem) или по объёму. Цикл линии: свежая → отработана касанием (белая) → обновлена (мигает). Источник цены: LAST / MID / AUTO.</p><div class="feature-card__tags"><span class="tag tag--green">P / NUMPAD 8</span><span class="tag tag--gold">K · мини-панель</span><span class="tag tag--blue">Top $ / Top Vol</span></div></div>
+<div class="feature-card"><div class="feature-card__icon"><i class="fa-solid fa-chart-simple"></i></div><h3 class="feature-card__title">Гистограммы OI и Volume</h3><p class="feature-card__desc">Open Interest и Volume по страйкам по обе стороны от центра, тултипы по наведению, подсветка прироста объёма, который цена ещё не «отработала».</p><div class="feature-card__tags"><span class="tag tag--gold">Y</span><span class="tag tag--blue">Tooltips</span></div></div>
+<div class="feature-card feature-card--highlight"><div class="feature-card__icon"><i class="fa-solid fa-wave-square"></i></div><h3 class="feature-card__title">GEX-профиль и стены</h3><p class="feature-card__desc">Градиентные GEX-бары справа на весь видимый диапазон. Наведение даёт тултип: Call/Put Wall, GEX в $M, режим «+GEX стоп / −GEX ускорение», вероятность отбоя.</p><div class="feature-card__tags"><span class="tag tag--gold">X</span><span class="tag tag--green">GEX Walls</span></div></div>
+<div class="feature-card"><div class="feature-card__icon"><i class="fa-solid fa-code-branch"></i></div><h3 class="feature-card__title">Gamma Flip + Skew ±25Δ</h3><p class="feature-card__desc">Линия Gamma Flip с режимом (лонг / шорт гамма) и отрезки Skew +25Δ Call и −25Δ Put с динамикой IV за последние минуты.</p><div class="feature-card__tags"><span class="tag tag--gold">G</span><span class="tag tag--blue">ΔIV</span></div></div>
+<div class="feature-card"><div class="feature-card__icon"><i class="fa-solid fa-location-arrow"></i></div><h3 class="feature-card__title">Вектор перекоса</h3><p class="feature-card__desc">Стрелка от текущей цены: перекос от −100% до +100% по динамике скью, потоку денег, объёмному потоку и объёмному давлению.</p><div class="feature-card__tags"><span class="tag tag--gold">B</span><span class="tag tag--blue">Bias</span></div></div>
+<div class="feature-card"><div class="feature-card__icon"><i class="fa-solid fa-gauge-high"></i></div><h3 class="feature-card__title">Дашборд и Max Pain</h3><p class="feature-card__desc">Pinning, Delta Pressure &amp; GEX, Vol Flow Detector, Intraday Analytics, уровень Max Pain, возраст данных (Chain age).</p><div class="feature-card__tags"><span class="tag tag--gold">D / NUMPAD 9</span><span class="tag tag--gold">M</span></div></div>
+<div class="feature-card"><div class="feature-card__icon"><i class="fa-solid fa-bolt"></i></div><h3 class="feature-card__title">QuickTrade, TV Scroll, DTE</h3><p class="feature-card__desc">Панель ручной торговли (лот, SL/TP, Close, Reverse — сделки только по клику трейдера). TV SCROLL — скролл и зум как в TradingView. Переключение экспираций с клавиатуры.</p><div class="feature-card__tags"><span class="tag tag--gold">Z</span><span class="tag tag--gold">NUMPAD 0 / 1 / 2</span></div></div>
+</div></div></section>
+<!-- GVP:END features -->
 
   <!-- ═══════════════════════════════════ LEVELS EXPLAINER (ПОЛНОСТЬЮ ИСПРАВЛЕННЫЙ БЛОК) ═══════════════════════════════════ -->
-  <section class="section" id="levels">
-    <div class="container">
-      <div class="section__header">
-        <span class="eyebrow">Визуализация</span>
-        <h2 class="section__title">Анатомия уровней</h2>
-        <p class="section__desc">Каждый уровень имеет свой вес и значимость для рынка.</p>
-      </div>
-
-      <div class="levels-explainer">
-        <div class="levels-chart">
-          <!-- Call Levels (Вверху) -->
-          <div class="levels-chart__row">
-            <span class="levels-chart__price">4238.14</span>
-            <div class="levels-chart__line levels-chart__line--call3"></div>
-            <span class="levels-chart__label-text">Strong Call Wall (+3.0σ)</span>
-          </div>
-          <div class="levels-chart__row">
-            <span class="levels-chart__price">4196.91</span>
-            <div class="levels-chart__line levels-chart__line--call2"></div>
-            <span class="levels-chart__label-text">Call Level 2 (+2.0σ)</span>
-          </div>
-          <div class="levels-chart__row">
-            <span class="levels-chart__price">4155.67</span>
-            <div class="levels-chart__line levels-chart__line--call1"></div>
-            <span class="levels-chart__label-text">Call Level 1 (+1.0σ)</span>
-          </div>
-
-          <!-- ATM (По центру) -->
-          <div class="levels-chart__row levels-chart__row--atm">
-            <span class="levels-chart__price">4114.44</span>
-            <div class="levels-chart__line levels-chart__line--atm"></div>
-            <span class="levels-chart__label-text">ATM Strike (Баланс)</span>
-          </div>
-
-          <!-- Put Levels (Внизу) -->
-          <div class="levels-chart__row">
-            <span class="levels-chart__price">4073.21</span>
-            <div class="levels-chart__line levels-chart__line--put1"></div>
-            <span class="levels-chart__label-text">Put Level 1 (-1.0σ)</span>
-          </div>
-          <div class="levels-chart__row">
-            <span class="levels-chart__price">4031.97</span>
-            <div class="levels-chart__line levels-chart__line--put2"></div>
-            <span class="levels-chart__label-text">Put Level 2 (-2.0σ)</span>
-          </div>
-          <div class="levels-chart__row">
-            <span class="levels-chart__price">3990.74</span>
-            <div class="levels-chart__line levels-chart__line--put3"></div>
-            <span class="levels-chart__label-text">Strong Put Wall (-3.0σ)</span>
-          </div>
-        </div>
-
-        <div class="levels-steps">
-          <div class="step">
-            <div class="step__num">01</div>
-            <div class="step__body">
-              <h4>Определение ATM</h4>
-              <p class="step__desc">Система находит цену, где объемы опционов Call и Put сбалансированы. Это ключевой ориентир текущего дня.</p>
-            </div>
-          </div>
-          <br>
-          <div class="step">
-            <div class="step__num">02</div>
-            <div class="step__body">
-              <h4>Поиск Стен (Walls)</h4>
-              <p class="step__desc">Выявляются уровни с аномальным скоплением открытого интереса. Эти зоны выступают в качестве мощных ценовых барьеров.</p>
-            </div>
-          </div>
-          <br>
-          <div class="step">
-            <div class="step__num">03</div>
-            <div class="step__body">
-              <h4>Торговый сигнал</h4>
-              <p class="step__desc">При касании Strong Wall и формировании разворотного сетапа сделка открывается в направлении ATM-уровня.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- GVP:BEGIN levels -->
+<section class="section" id="levels">
+<div class="container">
+<div class="section__header"><span class="eyebrow">Визуализация</span><h2 class="section__title">Анатомия сигм</h2>
+<p class="section__desc">Единица сигмы строится из премий ATM-опционов — отдельно для движения вверх и вниз.</p></div>
+<div class="levels-explainer">
+<div class="levels-chart">
+<div class="levels-chart__row"><span class="levels-chart__price">3637.40</span><div class="levels-chart__line levels-chart__line--call3"></div><span class="levels-chart__label-text">+3.0σ (3 × 2·Call)</span></div>
+<div class="levels-chart__row"><span class="levels-chart__price">3581.60</span><div class="levels-chart__line levels-chart__line--call2"></div><span class="levels-chart__label-text">+2.0σ</span></div>
+<div class="levels-chart__row"><span class="levels-chart__price">3525.80</span><div class="levels-chart__line levels-chart__line--call1"></div><span class="levels-chart__label-text">+1.0σ (2 × Call)</span></div>
+<div class="levels-chart__row levels-chart__row--atm"><span class="levels-chart__price">3470.00</span><div class="levels-chart__line levels-chart__line--atm"></div><span class="levels-chart__label-text">ATM (центр)</span></div>
+<div class="levels-chart__row"><span class="levels-chart__price">3416.40</span><div class="levels-chart__line levels-chart__line--put1"></div><span class="levels-chart__label-text">−1.0σ (2 × Put)</span></div>
+<div class="levels-chart__row"><span class="levels-chart__price">3362.80</span><div class="levels-chart__line levels-chart__line--put2"></div><span class="levels-chart__label-text">−2.0σ</span></div>
+<div class="levels-chart__row"><span class="levels-chart__price">3309.20</span><div class="levels-chart__line levels-chart__line--put3"></div><span class="levels-chart__label-text">−3.0σ</span></div>
+</div>
+<div class="levels-steps">
+<div class="step"><div class="step__num">01</div><div class="step__body"><h4>ATM и премии</h4><p class="step__desc">Центр сетки — ATM-страйк, пересчитанный в спот через сглаженный форвард. Берутся премии Call и Put этого страйка.</p></div></div><br>
+<div class="step"><div class="step__num">02</div><div class="step__body"><h4>Единица сигмы</h4><p class="step__desc">Вверх 1σ = 2 × премия Call, вниз 1σ = 2 × премия Put. Режим Full умножает единицу на 1.2533. Шаг сетки — 0.25σ, до ±3σ.</p></div></div><br>
+<div class="step"><div class="step__num">03</div><div class="step__body"><h4>Контекст вокруг уровня</h4><p class="step__desc">Рядом с сигмами — линии премий, GEX-профиль, Gamma Flip и скью: реакцию цены вы оцениваете сами по совокупности слоёв.</p></div></div>
+<p style="margin-top:20px;font-size:.78rem;color:#666;font-family:var(--font-mono)">* Цены на схеме — условный пример (Call 27.90 / Put 26.80).</p>
+</div></div></div></section>
+<!-- GVP:END levels -->
 <!-- ═══════════════════════════════════ SECTION: ADVISOR SETUP GUIDE (НОВАЯ) ═══════════════════════════════════ -->
-  <section class="section section--dark" id="setup-guide" style="border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
-    <div class="container">
-      <div class="section__header">
-        <span class="eyebrow">Пошаговое руководство</span>
-        <h2 class="section__title">Установка и настройка советника v3.2</h2>
-        <p class="section__desc">Инструкция по быстрому запуску серверного модуля GVP Levels Viewer в терминале MetaTrader 5.</p>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 50px;">
-        <!-- Системные требования и критические настройки -->
-        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 16px; padding: 30px;">
-          <h3 style="color: var(--accent-gold); font-size: 1.4rem; margin-bottom: 20px; font-family: var(--font-main);">
-            <i class="fa-solid fa-triangle-exclamation"></i> Важное требование перед запуском: Разрешение DLL
-          </h3>
-          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px;">
-            Советник v3.2 использует защищенный шлюз Windows API через библиотеку <code style="font-family: var(--font-mono); color: var(--accent-blue);">wininet.dll</code> для мгновенного обмена данными с прокси-сервером CME без задержек. Чтобы советник мог получать уровни, обязательно включите импорт DLL:
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 15px;">
-            <div style="flex: 1; min-width: 250px; background: #050507; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color);">
-              <strong style="color: var(--text-primary); display: block; margin-bottom: 8px; font-size: 0.95rem;">Способ А (Рекомендуемый, через настройки терминала):</strong>
-              <span style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; display: block;">
-                В меню МТ5 перейдите в <strong>Сервис → Настройки → Советники</strong>. Поставьте галочку напротив пункта <strong>«Разрешить импорт DLL»</strong> и нажмите ОК.
-              </span>
-            </div>
-            <div style="flex: 1; min-width: 250px; background: #050507; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color);">
-              <strong style="color: var(--text-primary); display: block; margin-bottom: 8px; font-size: 0.95rem;">Способ Б (Если DLL запрещены вашим брокером):</strong>
-              <span style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; display: block;">
-                Если импорт DLL отключен, советник автоматически перейдет в режим WebRequest. В этом случае добавьте URL сервера <code style="font-family: var(--font-mono); color: var(--accent-gold);">https://askhat777-public-proxy-server.hf.space</code> в список разрешенных URL в настройках советников MT5.
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Пошаговые карточки установки -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
-          
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-radius: 12px; transition: var(--transition);">
-            <div style="font-family: var(--font-mono); font-size: 1.8rem; color: var(--accent-blue); font-weight: bold; margin-bottom: 15px;">01</div>
-            <h4 style="color: var(--text-primary); margin-bottom: 10px; font-size: 1.1rem;">Размещение файла EX5</h4>
-            <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6;">
-              В терминале MT5 откройте <strong>Файл → Открыть каталог данных</strong>. Перейдите в папку <code style="font-family: var(--font-mono);">MQL5/Experts</code> и скопируйте туда скачанный файл советника.
-            </p>
-          </div>
-
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-radius: 12px; transition: var(--transition);">
-            <div style="font-family: var(--font-mono); font-size: 1.8rem; color: var(--accent-blue); font-weight: bold; margin-bottom: 15px;">02</div>
-            <h4 style="color: var(--text-primary); margin-bottom: 10px; font-size: 1.1rem;">Обновление и запуск</h4>
-            <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6;">
-              В окне "Навигатор" MT5 нажмите правой кнопкой на раздел "Советники" и выберите <strong>"Обновить"</strong>. Перетащите советник на минутный график золота <strong>(XAUUSD, M1)</strong>.
-            </p>
-          </div>
-
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-radius: 12px; transition: var(--transition);">
-            <div style="font-family: var(--font-mono); font-size: 1.8rem; color: var(--accent-blue); font-weight: bold; margin-bottom: 15px;">03</div>
-            <h4 style="color: var(--text-primary); margin-bottom: 10px; font-size: 1.1rem;">Активация Trial-режима</h4>
-            <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6;">
-              Во входных параметрах оставьте поле <code style="font-family: var(--font-mono); color: var(--accent-gold);">InpLicenseKey</code> пустым. Советник автоматически распознает ваше устройство и активирует бесплатный 5-дневный триал-доступ.
-            </p>
-          </div>
-
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-radius: 12px; transition: var(--transition);">
-            <div style="font-family: var(--font-mono); font-size: 1.8rem; color: var(--accent-blue); font-weight: bold; margin-bottom: 15px;">04</div>
-            <h4 style="color: var(--text-primary); margin-bottom: 10px; font-size: 1.1rem;">Горячие клавиши DTE</h4>
-            <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6;">
-              Управляйте экспирациями прямо с клавиатуры: нажмите <strong>NUMPAD 1</strong>, чтобы переключить уровни на будущую контрактную вкладку, или <strong>NUMPAD 0</strong> для возврата к авто-выбору.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- GVP:BEGIN setup -->
+<section class="section section--dark" id="setup-guide" style="border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)">
+<div class="container">
+<div class="section__header"><span class="eyebrow">Пошаговое руководство</span><h2 class="section__title">Установка и запуск · v1.10</h2>
+<p class="section__desc">Советник работает вместе со службой данных GVP_NetService — её нужно запустить один раз.</p></div>
+<div class="gv-grid" style="margin-bottom:30px">
+<div class="gv-card"><div style="font:700 1.8rem var(--font-mono);color:var(--accent-blue);margin-bottom:12px">01</div><h4>Файлы</h4><p>В MT5: <strong>Файл → Открыть каталог данных</strong>. Советник — в <code>MQL5/Experts</code>, служба GVP_NetService — в <code>MQL5/Services</code>.</p></div>
+<div class="gv-card"><div style="font:700 1.8rem var(--font-mono);color:var(--accent-blue);margin-bottom:12px">02</div><h4>Запуск службы</h4><p>Навигатор → <strong>Службы → GVP_NetService</strong> → правый клик → <strong>Запустить</strong>. Пока служба не запущена, в дашборде статус <code>SERVICE OFFLINE</code>.</p></div>
+<div class="gv-card"><div style="font:700 1.8rem var(--font-mono);color:var(--accent-blue);margin-bottom:12px">03</div><h4>График и триал</h4><p>Перетащите советник на <strong>XAUUSD, M1</strong>. Поле <code>InpLicenseKey</code> пустое — запустится пробный период (14 дн.).</p></div>
+<div class="gv-card"><div style="font:700 1.8rem var(--font-mono);color:var(--accent-blue);margin-bottom:12px">04</div><h4>Разрешения</h4><p><strong>Сервис → Настройки → Советники</strong>: «Разрешить импорт DLL» (привязка лицензии к устройству) и добавьте адрес из параметра <code>InpUrl</code> в список разрешённых URL.</p></div>
+</div>
+<div class="gv-card"><h4>Горячие клавиши</h4><div class="gv-keys" style="margin-top:12px"><div><span class="gv-kbd">S</span>Сигмы Base/Full от ATM</div><div><span class="gv-kbd">NUMPAD 7</span>Переключить Base ⇄ Full</div><div><span class="gv-kbd">H / L</span>Сигмы от High / Low сессии</div><div><span class="gv-kbd">A</span>ATM-отрезки Dyn Base/Full</div><div><span class="gv-kbd">P / NUMPAD 8</span>Линии премий</div><div><span class="gv-kbd">K</span>Мини-панель Top $ / Top Vol</div><div><span class="gv-kbd">Y</span>Гистограммы OI / Volume</div><div><span class="gv-kbd">D / NUMPAD 9</span>Дашборд</div><div><span class="gv-kbd">M</span>Max Pain</div><div><span class="gv-kbd">X</span>GEX-профиль справа</div><div><span class="gv-kbd">G</span>Gamma Flip + Skew ±25Δ</div><div><span class="gv-kbd">B</span>Вектор перекоса</div><div><span class="gv-kbd">Z</span>QuickTrade</div><div><span class="gv-kbd">NUMPAD 0 / 1 / 2</span>Экспирация: авто / будущая / конец недели</div></div>
+<p style="margin-top:14px">Кнопка <strong>TV SCROLL</strong> — внизу слева на графике. Мини-панель (K) переключает Top $ 5/10/15/20 и Top Vol 5/10/15.</p></div>
+</div></section>
+<!-- GVP:END setup -->
 
   <!-- ═══════════════════════════════════ SECTION: QUANT ACADEMY (НОВАЯ) ═══════════════════════════════════ -->
   <section class="section" id="quant-academy">
@@ -1847,165 +1677,42 @@
     </div>
   </section>
   <!-- ═══════════════════════════════════ SCREENSHOTS & ANNOTATION ═══════════════════════════════════ -->
-  <section class="section section--dark" id="screenshots">
-    <div class="container">
-      <div class="section__header">
-        <span class="eyebrow">Интерфейс</span>
-        <h2 class="section__title">Внутри терминала</h2>
-        <p class="section__desc">Минималистичный дизайн, максимум полезной количественной информации.</p>
-      </div>
+  <!-- GVP:BEGIN gex-guide -->
+<section class="section" id="gex-guide">
+<div class="container">
+<div class="section__header"><span class="eyebrow">Школа GEX</span><h2 class="section__title">Как читать GEX-профиль и Gamma Flip</h2>
+<p class="section__desc">Частая ошибка в опционном скальпинге — считать любой крупный GEX-бар «магнитом» или «стеной на отбой». Поведение цены зависит от двух вещей: где цена относительно Gamma Flip и какого знака сама стена.</p></div>
+<h3 style="color:var(--accent-gold);margin-bottom:16px">1. Два режима рынка: выше и ниже Gamma Flip</h3>
+<p style="color:var(--text-secondary);margin-bottom:20px">Gamma Flip — граница, на которой меняется знак суммарной гаммы дилеров, а значит, и характер движения цены.</p>
+<div class="gv-grid" style="margin-bottom:50px">
+<div class="gv-card gv-pos"><h4>🟢 Цена ВЫШЕ Gamma Flip → +GEX (стабилизация / флэт)</h4><p>Дилеры в лонге по гамме. Их хедж работает <strong>против</strong> движения: цена растёт — они продают фьючерс, цена падает — откупают.<br><br><strong>На графике:</strong> волатильность гасится, импульсы вязнут, пробои часто возвращаются в диапазон. Рынок ходит «от стены к стене».</p></div><div class="gv-card gv-neg"><h4>🔴 Цена НИЖЕ Gamma Flip → −GEX (ускорение / расширение)</h4><p>Дилеры в шорте по гамме. Их хедж работает <strong>по ходу</strong> движения: цена падает — они продают вдогонку, цена растёт — откупают вдогонку.<br><br><strong>На графике:</strong> дилеры не тормозят рынок, а подливают масла в огонь. Движения резкие, безоткатные, усиливаются сквизы в обе стороны; при падении растёт ещё и IV, что дополнительно разгоняет продажи.</p></div></div>
+<h3 style="color:var(--accent-gold);margin-bottom:16px">2. Что делают крупные GEX-бары во всех 4 вариантах</h3>
+<div class="gv-grid">
+<div class="gv-card gv-pos"><h4>1️⃣ Рынок в +GEX → цена идёт к +GEX-бару</h4><p><strong>Роль:</strong> классический тормоз, стена на отбой и магнит. Дилеры глушат движение перед таким уровнем: цена часто останавливается, пилится вокруг страйка (пиннинг) и даёт чистые отбои.<br><br><strong>Тактика:</strong> лучше всего работают отбойные входы и торговля возврата в диапазон.</p></div><div class="gv-card gv-pos"><h4>2️⃣ Рынок в +GEX → на пути локальный −GEX-бар</h4><p><strong>Роль:</strong> локальный карман турбулентности внутри спокойного рынка. Отбой от такого бара слабее и грязнее: цену может резко кольнуть сквозь него до ближайшего крупного +GEX-уровня.<br><br><strong>Тактика:</strong> не ставить слепых лимиток, опираться на соседний +GEX-кластер.</p></div><div class="gv-card gv-neg"><h4>3️⃣ Рынок в −GEX → цена идёт к крупному −GEX-бару (главная ловушка)</h4><p>Крупный −GEX-бар — это <strong>не магнит</strong>, который обязан притянуть цену издалека, а «пороховая бочка» — зона максимального хедж-ускорения. Пока цена далеко, бар ничего не притягивает; но если импульс уже идёт в его сторону, скорость резко растёт.<br><br>Когда цена влетает в бар, возможны два сценария:<br>• <strong>Пробой и каскад:</strong> участники доливают новые объёмы, хедж дилеров усиливается — цена пробивает уровень и летит к следующему узлу.<br>• <strong>Кульминация и V-разворот:</strong> игроки массово фиксируют прибыль по опционам, дилеры откупают хедж — резкий выстрел в обратную сторону.<br><br><strong>Тактика:</strong> не ловить падающий нож. Вход на отбой — только по факту реакции (ложный прокол, возврат за уровень, остановка импульса) либо работа по тренду от предыдущего пробоя до этого узла.</p></div><div class="gv-card gv-neg"><h4>4️⃣ Рынок в −GEX → на пути локальный +GEX-бар</h4><p><strong>Роль:</strong> «островок торможения» внутри волатильного рынка. При резком отскоке или шорт-сквизе вверх такой бар часто становится первой реальной целью и точкой торможения, где импульс выдыхается перед подходом к самому Gamma Flip.</p></div></div>
+<div class="gv-note"><strong style="color:var(--accent-gold)">Как это видно в советнике.</strong> Клавиша <span class="gv-kbd">X</span> включает GEX-профиль справа, <span class="gv-kbd">G</span> — линию Gamma Flip со Skew ±25Δ. Наведите курсор на бар: тултип покажет Call/Put Wall, GEX и режим («+GEX стоп» / «−GEX ускорение»). Это аналитика, а не торговая рекомендация.</div>
+</div></section>
+<!-- GVP:END gex-guide -->
 
-      <!-- Адаптивная авто-сетка (поддерживает бесконечное добавление новых карточек) -->
-      <div class="screenshots-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
-        
-        <!-- Карточка 1: Карта уровней (Ваш Скриншот) -->
-        <div class="screenshot-card">
-          <div class="screenshot-card__img-wrap" style="padding: 0;">
-            <a href="screenshot1.png" target="_blank" title="Кликните, чтобы открыть в оригинальном размере" style="width: 100%; display: block;">
-              <img src="screenshot1.png" alt="Панель индикаторов GVP Gold Quant v3.1" class="screenshot-img" style="cursor: zoom-in; width: 100%; display: block;" />
-            </a>
-          </div>
-          <div class="screenshot-card__info">
-            <span class="screenshot-card__tag">Dashboard</span>
-            <h3 class="screenshot-card__title">Карта уровней</h3>
-            <p class="screenshot-card__desc">Ключевые ценовые пороги, сигма-каналы и расчет движения цены к опционному балансу на М1.</p>
-          </div>
-        </div>
-
-        <!-- Карточка 2: Анализ давления & Delta Pressure (Реальные данные со скрина!) -->
-        <div class="screenshot-card">
-          <div class="screenshot-card__img-wrap">
-            <div class="sp__terminal">
-              <div class="sp__line"><span>DELTA PRESSURE & GEX</span></div>
-              <div class="sp__line--sep"></div>
-              <div class="sp__line"><span>Position vs ATM:</span> <span class="sp--red">▲ ABOVE ATM</span></div>
-              <div class="sp__line"><span>Hedge Force (OI):</span> <span class="sp--red">SELL ↓ ATM (mag: 957)</span></div>
-              <div class="sp__line"><span>VOL Force (LIVE):</span> <span class="sp--red">VOL SELL ↓ δ=91.0</span></div>
-              <div class="sp__line"><span>Net δ OI:</span> <span class="sp--red">-740.4 контр-делт (OI)</span></div>
-              <div class="sp__line"><span>OI Call/Put:</span> <span class="sp--blue">846 C / 1580 P [imb: -734]</span></div>
-              <div class="sp__line"><span>P/C OI Ratio:</span> <span class="sp--gold">1.868 ↔ NEUTRAL</span></div>
-              <div class="sp__line"><span>Vol Call/Put:</span> <span class="sp--green">1594 C / 1092 P</span></div>
-              <div class="sp__line--sep"></div>
-              <div class="sp__line"><span>Total OI / Vol:</span> <span class="sp--green">2426 OI / 2686 Vol</span></div>
-            </div>
-          </div>
-          <div class="screenshot-card__info">
-            <span class="screenshot-card__tag">Delta & Volume</span>
-            <h3 class="screenshot-card__title">Опционное давление</h3>
-            <p class="screenshot-card__desc">Расчет сил хеджирования дилеров. Сильный перекос в сторону продаж указывает на барьеры сверху.</p>
-          </div>
-        </div>
-
-        <!-- Карточка 3: Интрадей Аналитика (Реальные данные со скрина!) -->
-        <div class="screenshot-card">
-          <div class="screenshot-card__img-wrap">
-            <div class="sp__terminal">
-              <div class="sp__line"><span>INTRADAY ANALYTICS</span></div>
-              <div class="sp__line--sep"></div>
-              <div class="sp__line"><span>GEX Total:</span> <span class="sp--red">-447041 [EXPANSION]</span></div>
-              <div class="sp__line"><span>Max Pain (Mag):</span> <span class="sp--gold">4200.00</span></div>
-              <div class="sp__line"><span>Straddle Theory:</span> <span class="sp--blue">33.63$ [x0.98 FAIR]</span></div>
-              <div class="sp__line"><span>Risk Reversal 25Δ:</span> <span class="sp--red">RR=9.25 (ATM IV=48.73%)</span></div>
-              <div class="sp__line"><span>Flow Signal:</span> <span class="sp--red">PUT_SKEW [BEARISH]</span></div>
-              <div class="sp__line"><span>DTE Expiration:</span> <span class="sp--gold">0.162 DAYS</span></div>
-              <div class="sp__line--sep"></div>
-              <div class="sp__line"><span>[Python ENGINE]:</span> <span class="sp--green">Active & Synced</span></div>
-            </div>
-          </div>
-          <div class="screenshot-card__info">
-            <span class="screenshot-card__tag">Quant Analytics</span>
-            <h3 class="screenshot-card__title">Динамика волатильности</h3>
-            <p class="screenshot-card__desc">Интрадей-анализ перекоса рисков. Отрицательный GEX в фазе EXPANSION указывает на всплеск волатильности.</p>
-          </div>
-        </div>
-
-        <!-- Карточка 4: Тултипы ОИ и Объемов (Новая!) -->
-        <div class="screenshot-card">
-          <div class="screenshot-card__img-wrap" style="padding: 15px; background: #08080a; display: flex; flex-direction: column; gap: 15px; align-items: center; justify-content: center; min-height: 300px;">
-            <!-- Сетка для двух полных скриншотов бок о бок -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%;">
-              <a href="tooltip-oi-full.png" target="_blank" title="Открыть полный скриншот ОИ" style="display: block;">
-                <img src="tooltip-oi-full.png" alt="Тултип Open Interest (ОИ)" class="screenshot-img" style="cursor: zoom-in; width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color);" />
-              </a>
-              <a href="tooltip-vol-full.png" target="_blank" title="Открыть полный скриншот объема" style="display: block;">
-                <img src="tooltip-vol-full.png" alt="Тултип Volume (Объем)" class="screenshot-img" style="cursor: zoom-in; width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color);" />
-              </a>
-            </div>
-            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #666; text-align: center;">* Кликните на превью, чтобы открыть полные скриншоты</div>
-          </div>
-          <div class="screenshot-card__info">
-            <span class="screenshot-card__tag">Interactive Tooltips</span>
-            <h3 class="screenshot-card__title">Тултипы ОИ и Объёмов</h3>
-            <p class="screenshot-card__desc">При наведении курсора на гистограммы советника в MT5, всплывающие окна в реальном времени покажут точное число контрактов (Open Interest) и проторгованный сегодня объём (Volume) для выбранного страйка.</p>
-          </div>
-        </div>
-
-      </div>
-
-        <!-- 💡 ИНСТРУКЦИЯ ПО ДОБАВЛЕНИЮ НОВЫХ СКРИНШОТОВ:
-             Чтобы добавить 4-й, 5-й и последующие скриншоты, просто скопируйте блок ниже, 
-             вставьте его прямо перед закрывающим тегом </div> (строка 526) и укажите путь к файлу. -->
-        <!--
-        <div class="screenshot-card">
-          <div class="screenshot-card__img-wrap" style="padding: 0;">
-            <a href="screenshot2.png" target="_blank" title="Кликните, чтобы открыть" style="width: 100%; display: block;">
-              <img src="screenshot2.png" alt="Дополнительный скриншот" class="screenshot-img" style="cursor: zoom-in; width: 100%; display: block;" />
-            </a>
-          </div>
-          <div class="screenshot-card__info">
-            <span class="screenshot-card__tag">Доп. Аналитика</span>
-            <h3 class="screenshot-card__title">Название нового скриншота</h3>
-            <p class="screenshot-card__desc">Описание того, что изображено на вашем новом скриншоте.</p>
-          </div>
-        </div>
-        -->
-
-      </div>
-
-      <!-- ════════════════════ ПОДРОБНАЯ АННОТАЦИЯ ДАШБОРДА ДЛЯ ПОЛЬЗОВАТЕЛЕЙ ════════════════════ -->
-      <div class="dashboard-annotation" style="margin-top: 60px; padding: 40px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 16px;">
-        <h3 style="color: var(--accent-gold); font-size: 1.8rem; margin-bottom: 20px; font-family: var(--font-main);">
-          <i class="fa-solid fa-circle-info"></i> Что означают метрики дашборда GVP Quant?
-        </h3>
-        <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 1rem; line-height: 1.7;">
-          Дашборд агрегирует и обрабатывает институциональные опционные данные в режиме реального времени через Python-модуль. Ниже приведена подробная аннотация ключевых блоков, отображаемых на панели:
-        </p>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
-          <!-- Объяснение 1 -->
-          <div>
-            <h4 style="color: var(--accent-blue); font-family: var(--font-mono); margin-bottom: 10px; font-size: 1.1rem;">
-              1. GEX Total & [EXPANSION]
-            </h4>
-            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
-              <strong>Gamma Exposure (GEX)</strong> отражает экспозицию маркет-мейкеров. Отрицательный показатель (<span class="sp--red">-447,041</span>) в фазе <strong>EXPANSION</strong> означает, что дилеры будут вынуждены продавать при падении и покупать при росте цены, лавинообразно ускоряя текущее движение и расширяя дневной диапазон колебаний.
-            </p>
-          </div>
-
-          <!-- Объяснение 2 -->
-          <div>
-            <h4 style="color: var(--accent-blue); font-family: var(--font-mono); margin-bottom: 10px; font-size: 1.1rem;">
-              2. Net δ OI (Контр-дельта)
-            </h4>
-            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
-              Показывает чистый перекос дельты по открытому интересу. Значение <span class="sp--red">-740.4</span> указывает на сильное давление продавцов на фьючерсном рынке. Это вынуждает алгоритмы маркет-мейкеров выставлять защитные ордера на покупку ниже текущей цены, формируя прочные разворотные зоны.
-            </p>
-          </div>
-
-          <!-- Объяснение 3 -->
-          <div>
-            <h4 style="color: var(--accent-blue); font-family: var(--font-mono); margin-bottom: 10px; font-size: 1.1rem;">
-              3. P[γ-Pinning OU] & Expiration
-            </h4>
-            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
-              При приближении времени к экспирации (<span class="sp--gold">DTE: 0.162 дня</span>) в силу вступает <strong>эффект пиннинга</strong> (вероятность удержания <span class="sp--green">98.23%</span> по модели Орнштейна-Уленбека). Цена золота с высокой долей вероятности будет притягиваться к точке максимальной боли опционных контрактов — уровню <strong>Max Pain (4200)</strong>.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
+<!-- GVP:BEGIN screenshots -->
+<section class="section section--dark" id="screenshots">
+<div class="container">
+<div class="section__header"><span class="eyebrow">Интерфейс</span><h2 class="section__title">Внутри терминала</h2>
+<p class="section__desc">Живые скриншоты советника на XAUUSD M1. Клик — открыть в полном размере.</p></div>
+<div class="gv-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:30px">
+<div class="screenshot-card gv-shot"><a href="scalp-chart.png" target="_blank" title="Открыть в полном размере"><img src="scalp-chart.png" alt="Сигмы, премии и GEX-профиль" loading="lazy" /></a><div class="screenshot-card__info"><span class="screenshot-card__tag">График</span><h3 class="screenshot-card__title">Сигмы, премии и GEX-профиль</h3><p class="screenshot-card__desc">Сигмы Full, линии сигм от High/Low, ATM-отрезки, гистограммы OI/Volume, GEX-профиль справа с тултипом, Skew −25Δ и вектор перекоса.</p></div></div>
+<div class="screenshot-card gv-shot"><a href="scalp-dashboard.png" target="_blank" title="Открыть в полном размере"><img src="scalp-dashboard.png" alt="Дашборд и панель быстрой торговли" loading="lazy" /></a><div class="screenshot-card__info"><span class="screenshot-card__tag">Дашборд · QuickTrade</span><h3 class="screenshot-card__title">Дашборд и панель быстрой торговли</h3><p class="screenshot-card__desc">Pinning, Delta Pressure &amp; GEX, Vol Flow, Intraday Analytics, Max Pain, возраст данных и панель QuickTrade.</p></div></div>
+<div class="screenshot-card gv-shot"><a href="tooltip-oi-full.png" target="_blank" title="Открыть в полном размере"><img src="tooltip-oi-full.png" alt="Open Interest по страйку" loading="lazy" /></a><div class="screenshot-card__info"><span class="screenshot-card__tag">Тултип</span><h3 class="screenshot-card__title">Open Interest по страйку</h3><p class="screenshot-card__desc">Всплывающее окно по наведению на гистограмму: число контрактов и премия страйка.</p></div></div>
+<div class="screenshot-card gv-shot"><a href="tooltip-vol-full.png" target="_blank" title="Открыть в полном размере"><img src="tooltip-vol-full.png" alt="Volume по страйку" loading="lazy" /></a><div class="screenshot-card__info"><span class="screenshot-card__tag">Тултип</span><h3 class="screenshot-card__title">Volume по страйку</h3><p class="screenshot-card__desc">Проторгованный сегодня объём по страйку и прирост, который цена ещё не отработала.</p></div></div>
+<!-- GVP:CUSTOM_BEGIN --><!-- GVP:CUSTOM_END -->
+</div>
+<div class="gv-note" style="margin-top:50px"><h3 style="color:var(--accent-gold);margin-bottom:14px"><i class="fa-solid fa-circle-info"></i> Как читать дашборд</h3>
+<p><strong style="color:var(--accent-blue)">GEX Total и режим.</strong> Суммарная гамма дилеров. Минус — режим ускорения («EXPANSION», дилеры усиливают движение), плюс — режим стабилизации. Рядом — уровень Gamma Flip.</p>
+<p style="margin-top:10px"><strong style="color:var(--accent-blue)">Pinning (OU).</strong> Вероятность удержания цены у ATM к экспирации по модели Орнштейна–Уленбека; чем ближе экспирация, тем сильнее эффект.</p>
+<p style="margin-top:10px"><strong style="color:var(--accent-blue)">Delta Pressure и Vol Force.</strong> Направление хеджирующего давления по OI и по живому объёму, перекос Call/Put, P/C Ratio.</p>
+<p style="margin-top:10px"><strong style="color:var(--accent-blue)">Chain age.</strong> Возраст опционных данных в секундах: зелёный — свежие, красный — данные устарели.</p>
+<p style="margin-top:10px"><strong style="color:var(--accent-blue)">Частота обновления.</strong> Цена обновляется раз в 3 сек, опционные данные пересчитываются раз в 1 мин.</p></div>
+</div></section>
+<!-- GVP:END screenshots -->
 
   <!-- ═══════════════════════════════════ CTA SECTION ═══════════════════════════════════ -->
   <section class="section section--cta" id="download">
@@ -2032,12 +1739,12 @@
           </div>
         </div>
 
-        <a href="https://drive.google.com/file/d/1chAsuNBNPxNKAlizYxMKOyX3aQNxuRhr/view?usp=drive_link" target="_blank" class="btn btn--primary btn--large">
+        <a href="https://drive.google.com/file/d/1gjtuSIp4SVj8XHYm7w12R6KTA_d-UNUJ/view?usp=drive_link" target="_blank" class="btn btn--primary btn--large">
           Получить доступ к Trial
         </a>
         
         <div class="cta-block__note">
-          * Trial-версия предоставляется на 5 дней. <a href="https://teletype.in/@as0729" target="_blank">Узнать больше на Teletype</a>
+          * Trial-версия предоставляется на 14 дн.
         </div>
       </div>
     </div>
@@ -2047,33 +1754,27 @@
   <section class="section">
     <div class="container">
       <div class="two-col">
-        <div class="faq-col">
-          <div class="section__header" style="text-align: left;">
-            <span class="eyebrow">Вопросы и ответы</span>
-            <h2 class="section__title">FAQ</h2>
-          </div>
-          
-          <details class="faq-item">
-            <summary class="faq-item__q">Что такое опционные уровни CME?</summary>
-            <div class="faq-item__a">
-              Это уровни цен (страйки), на которых открыто наибольшее количество опционных контрактов. Крупные банки и хедж-фонды используют их для хеджирования своих рисков, что создает мощные зоны поддержки и сопротивления.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__q">Нужен ли платный доступ к данным CME?</summary>
-            <div class="faq-item__a">
-              Нет, Gold Quant использует собственный встроенный агрегатор данных QuikStrike, который поставляет всю необходимую аналитику автоматически и бесплатно для пользователей советника.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__q">Работает ли советник на любом брокере?</summary>
-            <div class="faq-item__a">
-              Да, советник может быть запущен в терминале MetaTrader 5 любого брокера, у которого в списке активов присутствует инструмент XAUUSD.
-            </div>
-          </details>
-        </div>
+        <!-- GVP:BEGIN faq -->
+<div class="faq-col">
+  <div class="section__header" style="text-align: left;"><span class="eyebrow">Вопросы и ответы</span><h2 class="section__title">FAQ</h2></div>
+  <details class="faq-item" open>
+    <summary class="faq-item__q">Советник торгует сам автоматически?</summary>
+    <div class="faq-item__a">Нет. GVP Gold Quant ScalpLevels — это <strong>информационно-аналитический советник</strong> для MT5, а не торговый робот (АТС). Он не открывает сделки автоматически: его задача — получать опционные данные с биржи CME и отображать уровни, сигмы, GEX-профиль, Gamma Flip, линии премий, Skew и потоки на графике XAUUSD M1. Панель QuickTrade предназначена исключительно для ручной торговли по вашему клику.</div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item__q">Что такое опционные уровни CME?</summary>
+    <div class="faq-item__a">Это уровни цен (страйки), на которых открыто наибольшее количество опционных контрактов. Крупные банки и хедж-фонды используют их для хеджирования своих рисков, что создает мощные зоны поддержки и сопротивления.</div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item__q">Нужен ли платный доступ к данным CME?</summary>
+    <div class="faq-item__a">Нет, Gold Quant использует встроенный модуль данных GVP, который поставляет всю необходимую аналитику автоматически и бесплатно для пользователей советника.</div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item__q">Работает ли советник на любом брокере?</summary>
+    <div class="faq-item__a">Да, советник может быть запущен в терминале MetaTrader 5 любого брокера, у которого в списке активов присутствует инструмент XAUUSD.</div>
+  </details>
+</div>
+<!-- GVP:END faq -->
 
         <div class="contact-col">
           <div class="section__header" style="text-align: left;">
@@ -2081,49 +1782,14 @@
             <h2 class="section__title">Контакты</h2>
           </div>
 
-          <div class="contact-cards">
-  <!-- Ссылка на Telegram кликабельна и ведет на ваш аккаунт -->
-  <a href="https://t.me/ASKHAT_1985" target="_blank" class="contact-card">
-    <div class="contact-card__icon contact-card__icon--tg"><i class="fa-brands fa-telegram"></i></div>
-    <div class="contact-card__info">
-      <div class="contact-card__label">Telegram Разработчика</div>
-      <div class="contact-card__val">@ASKHAT_1985</div>
-    </div>
-    <div class="contact-card__arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <!-- Ссылка на Telegram-ГРУППУ с круглой фирменной иконкой GME -->
-  <a href="https://t.me/+Qi5zTcFpsxoyYjUy" target="_blank" class="contact-card">
-    <div class="contact-card__icon" style="padding: 0; background: none; overflow: hidden; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;">
-      <img src="gme-tg-logo.png" alt="GME Options Monitor" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
-    </div>
-    <div class="contact-card__info">
-      <div class="contact-card__label">Telegram-группа</div>
-      <div class="contact-card__val">GME OPTIONS MONITOR</div>
-    </div>
-    <div class="contact-card__arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <!-- Ссылка на блог Teletype -->
-  <a href="https://teletype.in/@as0729" target="_blank" class="contact-card">
-    <div class="contact-card__icon contact-card__icon--tt"><i class="fa-solid fa-book-open"></i></div>
-    <div class="contact-card__info">
-      <div class="contact-card__label">Teletype Блог / Статьи</div>
-      <div class="contact-card__val">@as0729</div>
-    </div>
-    <div class="contact-card__arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <!-- Email поддержка -->
-  <a href="mailto:support@gvpquant.com" class="contact-card">
-    <div class="contact-card__icon contact-card__icon--dl"><i class="fa-solid fa-envelope"></i></div>
-    <div class="contact-card__info">
-      <div class="contact-card__label">Email</div>
-      <div class="contact-card__val">support@gvpquant.com</div>
-    </div>
-    <div class="contact-card__arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
+          <!-- GVP:BEGIN contacts -->
+<div class="contact-cards">
+<a href="https://t.me/ASKHAT_1985" target="_blank" rel="noopener" class="contact-card"><div class="contact-card__icon" style="color:#0088cc;background:#0088cc26"><i class="fa-brands fa-telegram"></i></div><div class="contact-card__info"><div class="contact-card__label">Telegram разработчика</div><div class="contact-card__val">@ASKHAT_1985</div></div><div class="contact-card__arrow"><i class="fa-solid fa-chevron-right"></i></div></a>
+<a href="https://t.me/+Qi5zTcFpsxoyYjUy" target="_blank" rel="noopener" class="contact-card"><div class="contact-card__icon" style="padding:0;background:none;overflow:hidden;width:40px;height:40px"><img src="gme-tg-logo.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%" /></div><div class="contact-card__info"><div class="contact-card__label">Telegram-группа</div><div class="contact-card__val">GME OPTIONS MONITOR</div></div><div class="contact-card__arrow"><i class="fa-solid fa-chevron-right"></i></div></a>
+<a href="mailto:omaralinovaskar95@gmail.com" class="contact-card"><div class="contact-card__icon contact-card__icon--dl"><i class="fa-solid fa-envelope"></i></div><div class="contact-card__info"><div class="contact-card__label">Email</div><div class="contact-card__val">omaralinovaskar95@gmail.com</div></div><div class="contact-card__arrow"><i class="fa-solid fa-chevron-right"></i></div></a>
+<a href="https://www.youtube.com/@TradeGoldOptions" target="_blank" rel="noopener" class="contact-card"><div class="contact-card__icon" style="padding:0;background:none;overflow:hidden;width:40px;height:40px"><img src="icon-youtube.png" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:0" /></div><div class="contact-card__info"><div class="contact-card__label">youtube</div><div class="contact-card__val">Gold Options Data</div></div><div class="contact-card__arrow"><i class="fa-solid fa-chevron-right"></i></div></a>
 </div>
+<!-- GVP:END contacts -->
         </div>
       </div>
     </div>
@@ -2147,7 +1813,7 @@
             <div class="footer__col-title">Навигация</div>
             <a href="#how-it-works">Принцип работы</a>
             <a href="#features">Возможности</a>
-            <a href="https://drive.google.com/file/d/1chAsuNBNPxNKAlizYxMKOyX3aQNxuRhr/view?usp=drive_link" target="_blank">Скачать советник</a>
+            <a href="https://drive.google.com/file/d/1gjtuSIp4SVj8XHYm7w12R6KTA_d-UNUJ/view?usp=drive_link" target="_blank">Скачать советник</a>
           </div>
           <div class="footer__col">
             <div class="footer__col-title">Информация</div>
@@ -2251,7 +1917,7 @@
     const modalData = {
       privacy: {
         title: "Privacy Policy",
-        body: "<p>Ваша конфиденциальность крайне важна для нас. Мы не осуществляем сбор, систематизацию или хранение личных данных пользователей на наших серверах. Все транзакции и соединение через шлюз QuikStrike защищены и шифруются локально на стороне вашего торгового терминала MetaTrader 5.</p><p>Взаимодействие с API-ключами происходит исключительно в защищенном режиме. Мы никогда не передаем информацию третьим лицам.</p>"
+        body: "<p>Мы не публикуем и не продаём данные пользователей. Для работы лицензии советник передаёт серверу технический идентификатор устройства (HWID) и лицензионный ключ; третьим лицам эти данные не передаются.</p><p>Опционные данные отображаются локально в вашем терминале MetaTrader 5.</p>"
       },
       terms: {
         title: "Terms of Use",
