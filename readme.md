@@ -1,7 +1,7 @@
-# GVP Gold Quant — ScalpLevels v1.10 (MT5, XAUUSD M1)
+# GVP Gold Quant v1.15
 
-Analytical scalping advisor (non-automated, CME gold options data visualization): ATM sigmas (Base/Full), premium lines, GEX profile, Gamma Flip, Skew 25d, bias vector, OI/Volume histograms, dashboard.
+CME Gold Options analytics for MetaTrader 5 (XAUUSD). An information and analysis tool, not a trading robot: it never opens trades by itself.
 
-Free trial (14 days): https://gvp-goldquant.netlify.app/
+Website: https://gvp-goldquant.netlify.app/
 
-*Developed by Ashat Omarhanov.*
+7-day free trial. Trading involves risk; levels are not investment advice.
